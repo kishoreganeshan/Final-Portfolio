@@ -113,7 +113,7 @@ export default function Home() {
               <a key={label} href={href} onClick={closeMenu}>{label}</a>
             ))}
           </nav>
-          <a className={styles.headerCta} href="/documents/Kishore_Ganeshan_Resume.pdf" target="_blank" rel="noreferrer">
+          <a className={styles.headerCta} href="/documents/Kishore_Ganeshan_Resume.pdf" download="Kishore_Ganeshan_Resume.pdf">
             Download CV ↗
           </a>
         </header>
@@ -143,7 +143,7 @@ export default function Home() {
               protected and recoverable when disruption strikes.
             </p>
             <div className={styles.actions}>
-              <a className={styles.primaryButton} href="/documents/Kishore_Ganeshan_Resume.pdf" target="_blank" rel="noreferrer">View Resume <span>↗</span></a>
+              <a className={styles.primaryButton} href="/documents/Kishore_Ganeshan_Resume.pdf" download="Kishore_Ganeshan_Resume.pdf">Download Resume <span>↓</span></a>
               <a className={styles.textButton} href="#contact">Let&apos;s connect <span>→</span></a>
             </div>
             <div className={styles.heroMeta}>
