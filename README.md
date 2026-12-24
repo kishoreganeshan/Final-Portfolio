@@ -38,3 +38,7 @@ The hero orbit JSX class names are corrected. Global font imports, CSS variables
 - Add a GitHub profile URL if you want it linked.
 - Review project descriptions to ensure they disclose no confidential client details.
 - The downloadable resume is in `public/documents/Kishore_Ganeshan_Resume.pdf`.
+
+
+## Portfolio focus
+This portfolio presents two complementary areas of expertise: Technology Support (Windows Server, Active Directory, Group Policy, DNS/DHCP, WSUS/WDS, Linux, VMware and L2/L3 support) and Backup & Disaster Recovery (Veeam, Acronis, Commvault, Rubrik, NetApp, Azure, backup operations and recovery validation). Separate CV downloads are available for each focus.
