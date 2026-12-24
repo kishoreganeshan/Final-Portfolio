@@ -1,6 +1,6 @@
 .header { height:82px; padding:0 7.5%; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(0,0,0,.07); position:sticky; top:0; z-index:20; background:rgba(247,247,245,.92); backdrop-filter:blur(16px); }
-.brand { width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:#111; color:#fff; font:800 17px 'Manrope',sans-serif; letter-spacing:-1.2px; line-height:1; flex-shrink:0; }
-.brand span { color:#fff; margin-left:1px; }
+.brand { width:48px; height:48px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; overflow:hidden; flex-shrink:0; }
+.brand img { display:block; width:100%; height:100%; object-fit:cover; }
 .nav { display:flex; gap:30px; align-items:center; }
 .nav a { font-size:13px; color:#555; transition:color .2s; }
 .nav a:hover,.textButton:hover,.inlineLink:hover { color:var(--accent); }
@@ -40,7 +40,7 @@
 .sectionHead h2 { font-size:clamp(36px,4.2vw,54px); letter-spacing:-2.6px; }
 .aboutGrid { display:grid; grid-template-columns:220px 1fr .9fr; gap:5%; align-items:start; }
 .aboutPortrait { position:relative; width:220px; height:220px; overflow:hidden; background:#e6e5df; border-radius:50%; border:6px solid #fff; box-shadow:0 16px 42px #00000012; }
-.aboutPortrait img { width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+.aboutPortrait img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; transform:none; display:block; }
 .aboutPortrait span { position:absolute; bottom:0; left:0; right:0; padding:10px 4px 13px; background:linear-gradient(transparent,rgba(0,0,0,.65)); color:#fff; text-align:center; font-size:8px; letter-spacing:1.3px; }
 .aboutLead p { color:#5f5f5b; font-size:16px; line-height:1.9; margin:0 0 18px; }
 .inlineLink { display:inline-block; margin-top:13px; font-size:12px; font-weight:700; border-bottom:1px solid var(--accent); padding-bottom:5px; }
@@ -52,7 +52,7 @@
 .experienceCard { background:var(--paper); padding:35px 38px; border:1px solid #e0e0da; }
 .experienceTop { display:flex; justify-content:space-between; gap:20px; align-items:center; padding-bottom:25px; border-bottom:1px solid var(--line); }
 .experienceIdentity { display:flex; align-items:center; gap:18px; }
-.experienceIdentity img { width:76px; height:76px; border-radius:50%; object-fit:cover; object-position:center 25%; border:3px solid #e8e7e1; }
+.experienceIdentity img { width:76px; height:76px; border-radius:50%; object-fit:cover; object-position:50% 30%; border:3px solid #e8e7e1; }
 .experienceTop .eyebrow { margin-bottom:10px; }
 .experienceTop h3 { font:700 22px 'Manrope',sans-serif; margin:0; }
 .experienceTop h3 span { color:#888; font-weight:500; }
@@ -161,27 +161,12 @@
 }
 
 
-/* Dual-domain positioning and CV download options */
-.headerDownloads { display:flex; align-items:center; gap:8px; }
-.headerCta { white-space:nowrap; }
-.headerSecondaryCta { background:transparent; color:var(--ink); border:1px solid #cfcfc8; padding:12px 14px; border-radius:5px; font-size:11px; font-weight:700; white-space:nowrap; transition:all .2s; }
-.headerSecondaryCta:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
-.expertiseGrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-.expertiseCard { padding:32px; border:1px solid var(--line); background:#fff; min-height:100%; }
-.expertiseCard .eyebrow { color:var(--accent); margin:0 0 18px; font-size:9px; }
-.expertiseCard h3 { font:800 23px/1.3 'Manrope',sans-serif; letter-spacing:-.7px; margin:0 0 14px; }
-.expertiseCard>p:not(.eyebrow) { color:#666; font-size:14px; line-height:1.8; margin:0 0 18px; }
-.expertiseCard ul { padding-left:18px; margin:0; }
-.expertiseCard li { color:#5f5f5b; font-size:13px; line-height:1.75; margin:0 0 8px; }
-@media(max-width:900px) {
-  .headerDownloads { gap:6px; }
-  .headerSecondaryCta { padding:11px 10px; font-size:10px; }
-  .expertiseGrid { gap:12px; }
-  .expertiseCard { padding:25px; }
+/* Gentle entrance animations for a polished, accessible portfolio. */
+.taglineTyping { display:inline-block; max-width:100%; overflow:hidden; vertical-align:bottom; animation: taglineReveal 2.4s steps(29, end) .25s both; }
+@keyframes taglineReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
-@media(max-width:680px) {
-  .headerDownloads { gap:5px; }
-  .headerCta,.headerSecondaryCta { padding:9px 8px; font-size:9px; }
-  .expertiseGrid { grid-template-columns:1fr; }
-  .expertiseCard { padding:24px 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .taglineTyping { animation:none; clip-path:none; }
 }

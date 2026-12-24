@@ -1,13 +1,11 @@
 import Head from "next/head";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "@/styles/Home.module.css";
 
 const skills = [
-  "Windows Server", "Active Directory (AD DS)", "Group Policy (GPO)",
-  "DNS", "DHCP", "TCP/IP & Subnetting", "WSUS", "WDS",
-  "Linux / RHEL", "VMware vSphere", "Microsoft Azure", "PowerShell",
-  "Veeam Backup & Replication v13", "Acronis Cyber Protect", "Commvault",
-  "Rubrik", "NetApp Storage", "Power Automate", "ITIL 4", "Azure DevOps"
+  "Veeam Backup & Replication v13", "Microsoft Azure", "VMware vSphere",
+  "Windows Server", "Linux", "Active Directory", "PowerShell", "NetApp",
+  "Acronis Cyber Protect", "ITIL 4", "Power Automate", "Azure DevOps"
 ];
 
 const projects = [
@@ -59,13 +57,31 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    const targets = document.querySelectorAll(".reveal-on-scroll");
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((target) => target.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <Head>
-        <title>Kishore Ganeshan | Technology Support Engineer & Backup/DR Specialist</title>
+        <title>Kishore Ganeshan | Backup & Disaster Recovery Specialist</title>
         <meta
           name="description"
-          content="Kishore Ganeshan is a Technology Support Engineer and Backup & Disaster Recovery Specialist with 3+ years of L2/L3 enterprise infrastructure experience across Windows Server, Active Directory, Group Policy, DNS, DHCP, Linux, VMware, Veeam, Azure and enterprise data protection."
+          content="Professional portfolio of Kishore Ganeshan — Backup and Disaster Recovery Specialist focused on enterprise data protection, recovery readiness, Veeam, Azure and infrastructure operations."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#f7f7f5" />
@@ -74,8 +90,8 @@ export default function Home() {
 
       <main>
         <header className={styles.header}>
-          <a className={styles.brand} href="#home" onClick={closeMenu}>
-            GK<span>.</span>
+          <a className={styles.brand} href="#home" onClick={closeMenu} aria-label="GKBytes home">
+            <img src="/images/gkbytes-logo.png" alt="GKBytes logo" />
           </a>
           <button
             className={styles.menuButton}
@@ -89,7 +105,6 @@ export default function Home() {
             {[
               ["Home", "#home"],
               ["About", "#about"],
-              ["Expertise", "#expertise"],
               ["Experience", "#experience"],
               ["Projects", "#projects"],
               ["Certifications", "#certifications"],
@@ -98,14 +113,9 @@ export default function Home() {
               <a key={label} href={href} onClick={closeMenu}>{label}</a>
             ))}
           </nav>
-          <div className={styles.headerDownloads}>
-            <a className={styles.headerCta} href="/documents/Kishore_Ganeshan_Technology_Support_Engineer_CV.pdf" download>
-              Tech Support CV ↓
-            </a>
-            <a className={styles.headerSecondaryCta} href="/documents/Kishore_Ganeshan_Resume.pdf" download>
-              Backup & DR CV ↓
-            </a>
-          </div>
+          <a className={styles.headerCta} href="/documents/Kishore_Ganeshan_Resume.pdf" download="Kishore_Ganeshan_Resume.pdf">
+            Download CV ↗
+          </a>
         </header>
 
         <section className={styles.hero} id="home">
@@ -118,26 +128,26 @@ export default function Home() {
                 src="/images/kishore-cutout.png"
                 alt="Kishore Ganeshan in professional business attire"
               />
-              <div className={styles.photoCaption}>KISHORE GANESHAN <span>·</span> TECH SUPPORT · BACKUP & DR</div>
+              <div className={styles.photoCaption}>KISHORE GANESHAN <span>·</span> BACKUP & DISASTER RECOVERY</div>
             </div>
-            <div className={styles.visualTag}>INFRASTRUCTURE · DATA PROTECTION</div>
+            <div className={styles.visualTag}>BE PREPARED.</div>
             <div className={styles.visualIndex}>01 / 06</div>
           </div>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}><span /> TECHNOLOGY SUPPORT · BACKUP & DISASTER RECOVERY</p>
-            <h1>Supporting systems. <em>Protecting what matters.</em></h1>
+            <p className={styles.eyebrow}><span /> BACKUP & DISASTER RECOVERY SPECIALIST</p>
+            <h1>Protecting data. <em className={styles.taglineTyping}>Preparing for the unexpected.</em></h1>
             <p className={styles.heroText}>
-              I&apos;m Kishore Ganeshan — a Technology Support Engineer and Backup & Disaster Recovery
-              Specialist with 3+ years of L2/L3 enterprise infrastructure experience. My work spans
-              Windows Server, Active Directory, Group Policy, DNS, DHCP, Linux and VMware, alongside
-              Veeam, Azure, enterprise storage, backup operations and disaster recovery.
+              I&apos;m Kishore Ganeshan — a Backup and Disaster Recovery Specialist focused on
+              enterprise data protection, recovery planning and business continuity. I work
+              across Veeam, Azure, VMware and enterprise storage to help keep critical workloads
+              protected and recoverable when disruption strikes.
             </p>
             <div className={styles.actions}>
-              <a className={styles.primaryButton} href="/documents/Kishore_Ganeshan_Technology_Support_Engineer_CV.pdf" download>Download Tech Support CV <span>↓</span></a>
-              <a className={styles.textButton} href="/documents/Kishore_Ganeshan_Resume.pdf" download>Backup & DR CV <span>↓</span></a>
+              <a className={styles.primaryButton} href="/documents/Kishore_Ganeshan_Resume.pdf" download="Kishore_Ganeshan_Resume.pdf">Download Resume <span>↓</span></a>
+              <a className={styles.textButton} href="#contact">Let&apos;s connect <span>→</span></a>
             </div>
             <div className={styles.heroMeta}>
-              <span>COIMBATORE, INDIA</span><span>3+ YEARS EXPERIENCE</span><span>OPEN TO OPPORTUNITIES</span>
+              <span>COIMBATORE, INDIA</span><span>3.5+ YEARS EXPERIENCE</span><span>OPEN TO OPPORTUNITIES</span>
             </div>
           </div>
           <a className={styles.scrollCue} href="#about">SCROLL TO EXPLORE ↓</a>
@@ -145,13 +155,13 @@ export default function Home() {
 
         <section className={styles.introStrip}>
           <p>MY PROFESSIONAL FOCUS</p>
-          <div>WINDOWS SERVER <b>·</b> ACTIVE DIRECTORY <b>·</b> L2/L3 SUPPORT <b>·</b> BACKUP & RECOVERY <b>·</b> DISASTER RECOVERY</div>
+          <div>DATA PROTECTION <b>·</b> BACKUP & RECOVERY <b>·</b> DISASTER RECOVERY <b>·</b> BUSINESS CONTINUITY <b>·</b> AUTOMATION</div>
         </section>
 
-        <section className={styles.section} id="about">
+        <section className={`${styles.section} reveal-on-scroll`} id="about">
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>01 — ABOUT</p>
-            <h2>Enterprise support. <em>Resilient infrastructure.</em></h2>
+            <h2>Protecting what matters. <em>Planning for what comes next.</em></h2>
           </div>
           <div className={styles.aboutGrid}>
             <div className={styles.aboutPortrait}>
@@ -160,22 +170,20 @@ export default function Home() {
             </div>
             <div className={styles.aboutLead}>
               <p>
-                I&apos;m a Technology Support Engineer and Backup & Disaster Recovery Specialist with 3+ years
-                of L2/L3 experience supporting a global enterprise customer across 20+ business units.
-                My infrastructure work includes Windows Server, Active Directory, user and group
-                administration, Group Policy, server roles, DNS, DHCP, WSUS, WDS and Linux.
+                I&apos;m a Backup and Disaster Recovery Specialist with 3.5+ years of L2/L3 experience
+                supporting enterprise data protection, recovery operations and infrastructure
+                services for a global energy and utilities client.
               </p>
               <p>
-                Alongside Windows and infrastructure support, I work across Veeam, Acronis, Commvault,
-                Rubrik, NetApp, Azure and VMware. I also contribute to backup and restore validation,
-                DR planning and exercises, PowerShell automation, service documentation and team
-                mentoring. As an SME trainer, I have trained and assessed 500+ associates in
-                Windows Server, Linux, networking and virtualization.
+                My work spans Veeam backup operations, restore validation, annual Disaster Recovery
+                exercises, recovery documentation and PowerShell automation. I collaborate
+                with technical teams to strengthen recovery readiness and support business
+                continuity through dependable, well-documented processes.
               </p>
               <a className={styles.inlineLink} href="https://www.linkedin.com/in/kishore-ganeshan/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
             </div>
             <div className={styles.stats}>
-              <div><strong>3+</strong><span>Years in infrastructure</span></div>
+              <div><strong>3.5+</strong><span>Years in infrastructure</span></div>
               <div><strong>20+</strong><span>Business units supported</span></div>
               <div><strong>04</strong><span>Engineers mentored</span></div>
               <div><strong>500+</strong><span>Trainees trained & assessed</span></div>
@@ -183,46 +191,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.section} id="expertise">
+        <section className={`${styles.section} ${styles.softSection} reveal-on-scroll`} id="experience">
           <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>02 — CORE EXPERTISE</p>
-            <h2>Two disciplines. <em>One infrastructure focus.</em></h2>
-            <p className={styles.sectionDescription}>A balanced view of my enterprise technology support and data-protection capabilities.</p>
-          </div>
-          <div className={styles.expertiseGrid}>
-            <article className={styles.expertiseCard}>
-              <p className={styles.eyebrow}>01 / TECHNOLOGY SUPPORT</p>
-              <h3>Windows Server & Infrastructure Support</h3>
-              <p>Administration and L2/L3 troubleshooting across Windows Server and enterprise infrastructure environments.</p>
-              <ul>
-                <li>Active Directory DS: users, groups, OUs, access and domain joining</li>
-                <li>Group Policy Objects: configuration, policy application and troubleshooting</li>
-                <li>Windows Server roles, services, Event Viewer and performance checks</li>
-                <li>DNS, DHCP, TCP/IP, subnetting and connectivity troubleshooting</li>
-                <li>WSUS patch management and WDS deployment support</li>
-                <li>Linux/RHEL, VMware vSphere and Azure VM support</li>
-              </ul>
-            </article>
-            <article className={styles.expertiseCard}>
-              <p className={styles.eyebrow}>02 / DATA PROTECTION</p>
-              <h3>Backup & Disaster Recovery</h3>
-              <p>Enterprise backup operations, recovery validation and business-continuity readiness for critical workloads.</p>
-              <ul>
-                <li>Veeam Backup & Replication v13, Acronis, Commvault and Rubrik</li>
-                <li>Backup policies, jobs, repositories, retention and monitoring</li>
-                <li>VM-level, file-level and bare-metal restore validation</li>
-                <li>Annual DR plans, business-unit recovery documentation and drills</li>
-                <li>NetApp storage and Azure backup/infrastructure services</li>
-                <li>PowerShell, Power Automate and operational reporting</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <section className={`${styles.section} ${styles.softSection}`} id="experience">
-          <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>03 — EXPERIENCE</p>
-            <h2>Supporting infrastructure. <em>Protecting enterprise data.</em></h2>
+            <p className={styles.eyebrow}>02 — EXPERIENCE</p>
+            <h2>Backup operations and <em>recovery readiness.</em></h2>
           </div>
           <article className={styles.experienceCard}>
             <div className={styles.experienceTop}>
@@ -230,7 +202,7 @@ export default function Home() {
                 <img src="/images/kishore-professional.webp" alt="Kishore Ganeshan" />
                 <div>
                 <p className={styles.eyebrow}>JULY 2023 — PRESENT</p>
-                <h3>Cloud & Infrastructure Engineer <span>· L2/L3</span></h3>
+                <h3>Backup & Disaster Recovery Specialist <span>· L2/L3</span></h3>
                 <p className={styles.company}>LTM (formerly LTIMindtree) · Coimbatore, India</p>
                 </div>
               </div>
@@ -238,40 +210,38 @@ export default function Home() {
             </div>
             <div className={styles.experienceColumns}>
               <div>
-                <h4>Windows Server & Active Directory</h4>
+                <h4>Backup & recovery</h4>
                 <ul>
-                  <li>Support Windows Server and Active Directory operations, including user provisioning, password resets, account unlocks, security groups, OU administration, permissions and domain joining.</li>
-                  <li>Configure and troubleshoot Group Policy Objects for centralized security settings and user/computer policy enforcement.</li>
-                  <li>Troubleshoot Windows services, Event Viewer, server roles, DNS/DHCP, authentication, connectivity and performance issues.</li>
-                  <li>Support WSUS patch deployment and validation, WDS operating-system deployment, and periodic server/AD compliance checks.</li>
+                  <li>Administer and support Veeam Backup & Replication v13, backup jobs, backup copy jobs and repositories.</li>
+                  <li>Monitor backup operations, troubleshoot failed jobs, perform RCA and drive incidents through resolution.</li>
+                  <li>Support VM-level, file-level, bare-metal and full-system recovery, validating restore outcomes.</li>
                 </ul>
               </div>
               <div>
-                <h4>Backup, DR & infrastructure operations</h4>
+                <h4>Disaster recovery & service</h4>
                 <ul>
-                  <li>Administer Veeam Backup & Replication v13, Acronis, Commvault and Rubrik; monitor jobs, policies, repositories and retention.</li>
-                  <li>Troubleshoot backup failures, perform RCA and validate VM-level, file-level and bare-metal restores.</li>
-                  <li>Prepare annual DR plans, maintain recovery documentation, coordinate DR exercises and validate recovery outcomes.</li>
-                  <li>Support VMware, Azure and NetApp infrastructure; automate reporting and operational tasks with PowerShell and Power Automate.</li>
+                  <li>Prepare annual DR plans and business-unit recovery documentation; coordinate and execute DR drills.</li>
+                  <li>Participate in failover and restore testing, record outcomes and coordinate follow-up actions.</li>
+                  <li>Work with global stakeholders and technical teams, following ITIL-aligned incident and change processes.</li>
                 </ul>
               </div>
             </div>
           </article>
         </section>
 
-        <section className={styles.section} id="skills">
+        <section className={`${styles.section} reveal-on-scroll`} id="skills">
           <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>04 — TECHNICAL TOOLKIT</p>
-            <h2>Technologies across <em>both domains.</em></h2>
+            <p className={styles.eyebrow}>03 — TOOLKIT</p>
+            <h2>Technologies behind <em>dependable recovery.</em></h2>
           </div>
           <div className={styles.skillGrid}>
             {skills.map((skill, i) => <div className={styles.skill} key={skill}><span>{String(i + 1).padStart(2, "0")}</span>{skill}</div>)}
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.darkSection}`} id="projects">
+        <section className={`${styles.section} ${styles.darkSection} reveal-on-scroll`} id="projects">
           <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>05 — SELECTED WORK</p>
+            <p className={styles.eyebrow}>04 — SELECTED WORK</p>
             <h2>Practical work. <em>Measurable reliability.</em></h2>
             <p className={styles.sectionDescription}>A selection of technical workstreams and capabilities from enterprise infrastructure operations.</p>
           </div>
@@ -289,9 +259,9 @@ export default function Home() {
           <p className={styles.disclaimer}>Project descriptions are presented at a general level and omit confidential client configurations and information.</p>
         </section>
 
-        <section className={styles.section} id="certifications">
+        <section className={`${styles.section} reveal-on-scroll`} id="certifications">
           <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>06 — CERTIFICATIONS & EDUCATION</p>
+            <p className={styles.eyebrow}>05 — CERTIFICATIONS & EDUCATION</p>
             <h2>Building expertise. <em>Earning distinction.</em></h2>
           </div>
           <div className={styles.credentialsGrid}>
@@ -322,10 +292,10 @@ export default function Home() {
           <p className={styles.disclaimer}>Credential names are shown as currently recorded. Add official verification links where available before publishing.</p>
         </section>
 
-        <section className={styles.contactSection} id="contact">
-          <p className={styles.eyebrow}>07 — CONTACT</p>
-          <h2>Need reliable support for <em>your infrastructure?</em></h2>
-          <p>I&apos;m interested in Technology Support, Windows Server/Active Directory, enterprise infrastructure, backup and disaster recovery opportunities.</p>
+        <section className={`${styles.contactSection} reveal-on-scroll`} id="contact">
+          <p className={styles.eyebrow}>06 — CONTACT</p>
+          <h2>Have a challenge worth <em>solving?</em></h2>
+          <p>I&apos;m interested in opportunities focused on enterprise backup, disaster recovery, data protection and business continuity.</p>
           <div className={styles.contactActions}>
             <a className={styles.primaryButton} href="mailto:hello@kishoreganeshan.in">Email me ↗</a>
             <a className={styles.outlineButton} href="https://www.linkedin.com/in/kishore-ganeshan/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
@@ -337,7 +307,7 @@ export default function Home() {
         </section>
 
         <footer className={styles.footer}>
-          <a className={styles.brand} href="#home">GK<span>.</span></a>
+          <a className={styles.brand} href="#home" aria-label="GKBytes home"><img src="/images/gkbytes-logo.png" alt="GKBytes logo" /></a>
           <p>© {new Date().getFullYear()} Kishore Ganeshan. Built with purpose.</p>
           <a href="#home">BACK TO TOP ↑</a>
         </footer>
