@@ -164,12 +164,9 @@ export default function Home() {
           </div>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}><span /> IT INFRASTRUCTURE & TECHNICAL SUPPORT ENGINEER</p>
-            <h1>Supporting systems. <em className={styles.taglineTyping}>Keeping businesses moving.</em></h1>
+            <h1>Protecting data. <em className={styles.taglineTyping}>Preparing for the unexpected.</em></h1>
             <p className={styles.heroText}>
-              I&apos;m Kishore Ganeshan — a Backup and Disaster Recovery Specialist focused on
-              enterprise data protection, recovery planning and business continuity. I work
-              across Veeam, Azure, VMware and enterprise storage to help keep critical workloads
-              protected and recoverable when disruption strikes.
+              IT Infrastructure and Technical Support Engineer with 3.5+ years of experience across enterprise backup, storage, Windows Server, Active Directory and Azure environments. Skilled in Veeam, Commvault, Acronis, VMware, infrastructure troubleshooting, disaster recovery and customer support. Experienced in PowerShell scripting, Power Automate and Agentic AI solutions, delivering operational automation, 50–100 hours of estimated monthly effort savings and USD 10K–50K in backup licensing cost savings. Strong in international customer communication, incident ownership, cross-functional coordination and service delivery, with experience training and assessing 500+ fresh graduates as an SME Trainer and Assessor.
             </p>
             <div className={styles.actions}>
               <a className={styles.primaryButton} href="/documents/Kishore_Ganeshan_Resume.pdf" download="Kishore_Ganeshan_Resume.pdf">Download Resume <span>↓</span></a>
@@ -199,9 +196,7 @@ export default function Home() {
             </div>
             <div className={styles.aboutLead}>
               <p>
-                I&apos;m a Backup and Disaster Recovery Specialist with 3.5+ years of L2/L3 experience
-                supporting enterprise data protection, recovery operations and infrastructure
-                services for a global energy and utilities client.
+                I&apos;m an IT Infrastructure and Technical Support Engineer with 3.5+ years of experience across enterprise backup, storage, Windows Server, Active Directory and Azure environments. I support global enterprise infrastructure, helping maintain service reliability, data protection and recovery readiness.
               </p>
               <p>
                 I work with Veeam, Commvault, Acronis, Rubrik and NetApp; support Windows Server, Active Directory, DNS, DHCP, VMware, Linux and Azure; and own incidents through troubleshooting, root-cause analysis and service restoration. I also build automation and AI knowledge solutions, lead a team of four and have trained 500+ fresh graduates.
