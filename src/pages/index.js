@@ -1,11 +1,12 @@
 import Head from "next/head";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "@/styles/Home.module.css";
 
 const skills = [
-  "Veeam Backup & Replication v13", "Microsoft Azure", "VMware vSphere",
-  "Windows Server", "Linux", "Active Directory", "PowerShell", "NetApp",
-  "Acronis Cyber Protect", "ITIL 4", "Power Automate", "Azure DevOps"
+  "Veeam Backup & Replication v13", "Commvault v11", "Acronis Cyber Protect",
+  "Rubrik", "NetApp Storage", "Windows Server", "Active Directory", "DNS",
+  "DHCP", "Microsoft Azure", "VMware vSphere", "Linux / RHEL", "PowerShell",
+  "Power Automate", "Microsoft Copilot Studio", "ITIL 4"
 ];
 
 const projects = [
@@ -47,15 +48,43 @@ const certifications = [
   ["Microsoft Certified: Azure Fundamentals", "AZ-900"],
   ["Microsoft Certified: Azure AI Apps and Agents Developer Associate", "AI-103"],
   ["ITIL 4 Foundation", "IT Service Management"],
-  ["Rubrik Certified System Administrator", "Rubrik"],
-  ["LTIMindtree Certified Agile Practitioner", "Agile"],
-  ["IBM Automation Badge", "Automation"],
-  ["Mastering PowerShell 5", "Technical Training"]
+  ["Commvault Certified Engineer", "Backup Administration"],
+  ["LTIMindtree Certified GenAI Professional", "Generative AI"],
+  ["LTIMindtree Certified Agile Practitioner", "Agile"]
 ];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const videoRef = useRef(null);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Start muted playback only while the video is meaningfully in view.
+    // Pause it when the visitor scrolls away to avoid background playback.
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          video.muted = true;
+          const playAttempt = video.play();
+          if (playAttempt && typeof playAttempt.catch === "function") {
+            playAttempt.catch(() => {
+              // Browser autoplay policies may still require the visitor to press Play.
+            });
+          }
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: [0, 0.5, 0.75] });
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const targets = document.querySelectorAll(".reveal-on-scroll");
@@ -78,10 +107,10 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Kishore Ganeshan | Backup & Disaster Recovery Specialist</title>
+        <title>Kishore Ganeshan | IT Infrastructure & Technical Support Engineer</title>
         <meta
           name="description"
-          content="Professional portfolio of Kishore Ganeshan — Backup and Disaster Recovery Specialist focused on enterprise data protection, recovery readiness, Veeam, Azure and infrastructure operations."
+          content="Professional portfolio of Kishore Ganeshan — L2/L3 IT Infrastructure Engineer specialising in Backup & Storage, Windows Server, Active Directory, Azure and enterprise technical support."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#f7f7f5" />
@@ -134,8 +163,8 @@ export default function Home() {
             <div className={styles.visualIndex}>01 / 06</div>
           </div>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}><span /> BACKUP & DISASTER RECOVERY SPECIALIST</p>
-            <h1>Protecting data. <em className={styles.taglineTyping}>Preparing for the unexpected.</em></h1>
+            <p className={styles.eyebrow}><span /> IT INFRASTRUCTURE & TECHNICAL SUPPORT ENGINEER</p>
+            <h1>Supporting systems. <em className={styles.taglineTyping}>Keeping businesses moving.</em></h1>
             <p className={styles.heroText}>
               I&apos;m Kishore Ganeshan — a Backup and Disaster Recovery Specialist focused on
               enterprise data protection, recovery planning and business continuity. I work
@@ -155,13 +184,13 @@ export default function Home() {
 
         <section className={styles.introStrip}>
           <p>MY PROFESSIONAL FOCUS</p>
-          <div>DATA PROTECTION <b>·</b> BACKUP & RECOVERY <b>·</b> DISASTER RECOVERY <b>·</b> BUSINESS CONTINUITY <b>·</b> AUTOMATION</div>
+          <div>BACKUP & STORAGE <b>·</b> WINDOWS SERVER & ACTIVE DIRECTORY <b>·</b> CLOUD INFRASTRUCTURE <b>·</b> L2/L3 TECHNICAL SUPPORT</div>
         </section>
 
         <section className={`${styles.section} reveal-on-scroll`} id="about">
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>01 — ABOUT</p>
-            <h2>Protecting what matters. <em>Planning for what comes next.</em></h2>
+            <h2>Who am I? <em>What do I do?</em></h2>
           </div>
           <div className={styles.aboutGrid}>
             <div className={styles.aboutPortrait}>
@@ -175,12 +204,35 @@ export default function Home() {
                 services for a global energy and utilities client.
               </p>
               <p>
-                My work spans Veeam backup operations, restore validation, annual Disaster Recovery
-                exercises, recovery documentation and PowerShell automation. I collaborate
-                with technical teams to strengthen recovery readiness and support business
-                continuity through dependable, well-documented processes.
+                I work with Veeam, Commvault, Acronis, Rubrik and NetApp; support Windows Server, Active Directory, DNS, DHCP, VMware, Linux and Azure; and own incidents through troubleshooting, root-cause analysis and service restoration. I also build automation and AI knowledge solutions, lead a team of four and have trained 500+ fresh graduates.
               </p>
               <a className={styles.inlineLink} href="https://www.linkedin.com/in/kishore-ganeshan/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a>
+            </div>
+            <div className={styles.videoResume}>
+              <div className={styles.videoResumeTop}>
+                <div><p className={styles.eyebrow}>VIDEO RESUME</p><h3>Meet Kishore</h3><p>A quick introduction to my experience, technical strengths and customer-support approach.</p></div>
+                <span>78-SECOND INTRODUCTION</span>
+              </div>
+              <div className={styles.videoPlayerWrap}>
+                <video
+                  ref={videoRef}
+                  className={styles.videoPlayer}
+                  controls
+                  muted
+                  playsInline
+                  preload="metadata"
+                  poster="/images/video-resume-poster.jpg"
+                  aria-label="Kishore Ganeshan professional video resume"
+                >
+                  <source src="/videos/kishore-ganeshan-video-resume.mp4" type="video/mp4" />
+                  Your browser does not support HTML video. Please use a modern browser to watch this video resume.
+                </video>
+              </div>
+            </div>
+            <div className={styles.expertiseGrid}>
+              <article><span>01 / BACKUP & STORAGE</span><h3>Protect. Recover. Optimise.</h3><p>Veeam, Commvault, Acronis, Rubrik, NetApp, backup monitoring, restore operations and disaster recovery.</p></article>
+              <article><span>02 / SYSTEMS & CLOUD</span><h3>Administer. Troubleshoot. Maintain.</h3><p>Windows Server, Active Directory, DNS, DHCP, Group Policy, VMware, Linux and Microsoft Azure.</p></article>
+              <article><span>03 / TECHNICAL SUPPORT</span><h3>Communicate. Coordinate. Resolve.</h3><p>L2/L3 incident ownership, root-cause analysis, customer communication, service restoration and cross-team delivery.</p></article>
             </div>
             <div className={styles.stats}>
               <div><strong>3.5+</strong><span>Years in infrastructure</span></div>
@@ -194,7 +246,7 @@ export default function Home() {
         <section className={`${styles.section} ${styles.softSection} reveal-on-scroll`} id="experience">
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>02 — EXPERIENCE</p>
-            <h2>Backup operations and <em>recovery readiness.</em></h2>
+            <h2>Enterprise infrastructure. <em>End-to-end support.</em></h2>
           </div>
           <article className={styles.experienceCard}>
             <div className={styles.experienceTop}>
@@ -202,7 +254,7 @@ export default function Home() {
                 <img src="/images/kishore-professional.webp" alt="Kishore Ganeshan" />
                 <div>
                 <p className={styles.eyebrow}>JULY 2023 — PRESENT</p>
-                <h3>Backup & Disaster Recovery Specialist <span>· L2/L3</span></h3>
+                <h3>Cloud & Infrastructure Engineer <span>· L2/L3</span></h3>
                 <p className={styles.company}>LTM (formerly LTIMindtree) · Coimbatore, India</p>
                 </div>
               </div>
@@ -210,19 +262,19 @@ export default function Home() {
             </div>
             <div className={styles.experienceColumns}>
               <div>
-                <h4>Backup & recovery</h4>
+                <h4>Backup, storage & recovery</h4>
                 <ul>
-                  <li>Administer and support Veeam Backup & Replication v13, backup jobs, backup copy jobs and repositories.</li>
-                  <li>Monitor backup operations, troubleshoot failed jobs, perform RCA and drive incidents through resolution.</li>
-                  <li>Support VM-level, file-level, bare-metal and full-system recovery, validating restore outcomes.</li>
+                  <li>Administer Veeam Backup & Replication v13, Commvault, Acronis and Rubrik backup environments.</li>
+                  <li>Monitor backup jobs, troubleshoot failures, manage repositories and perform VM, file-level and Bare Metal Recovery.</li>
+                  <li>Support NetApp storage systems, capacity and health monitoring, and Azure Blob backup repositories.</li>
                 </ul>
               </div>
               <div>
-                <h4>Disaster recovery & service</h4>
+                <h4>Windows, cloud & customer support</h4>
                 <ul>
-                  <li>Prepare annual DR plans and business-unit recovery documentation; coordinate and execute DR drills.</li>
-                  <li>Participate in failover and restore testing, record outcomes and coordinate follow-up actions.</li>
-                  <li>Work with global stakeholders and technical teams, following ITIL-aligned incident and change processes.</li>
+                  <li>Support Windows Server, Active Directory, user and group administration, DNS, DHCP, Group Policy and patching.</li>
+                  <li>Support Azure VMs, VNets, NSGs, Azure Backup, VMware and Linux infrastructure.</li>
+                  <li>Own L2/L3 incidents, communicate with international customers, coordinate DR drills and lead four engineers.</li>
                 </ul>
               </div>
             </div>
@@ -232,7 +284,7 @@ export default function Home() {
         <section className={`${styles.section} reveal-on-scroll`} id="skills">
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>03 — TOOLKIT</p>
-            <h2>Technologies behind <em>dependable recovery.</em></h2>
+            <h2>Technologies behind <em>reliable infrastructure.</em></h2>
           </div>
           <div className={styles.skillGrid}>
             {skills.map((skill, i) => <div className={styles.skill} key={skill}><span>{String(i + 1).padStart(2, "0")}</span>{skill}</div>)}
@@ -294,8 +346,8 @@ export default function Home() {
 
         <section className={`${styles.contactSection} reveal-on-scroll`} id="contact">
           <p className={styles.eyebrow}>06 — CONTACT</p>
-          <h2>Have a challenge worth <em>solving?</em></h2>
-          <p>I&apos;m interested in opportunities focused on enterprise backup, disaster recovery, data protection and business continuity.</p>
+          <h2>“Challenges are meant to be <em>challenged.”</em></h2>
+          <p>I&apos;m ready for the next challenge. Let&apos;s connect if you&apos;re looking for someone who brings backup and storage expertise, systems administration and customer-focused technical support together.</p>
           <div className={styles.contactActions}>
             <a className={styles.primaryButton} href="mailto:hello@kishoreganeshan.in">Email me ↗</a>
             <a className={styles.outlineButton} href="https://www.linkedin.com/in/kishore-ganeshan/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
